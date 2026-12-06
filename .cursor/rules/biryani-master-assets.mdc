@@ -1,0 +1,58 @@
+---
+description: Image sourcing, restaurant content accuracy, and asset licensing rules for Biryani Master.
+globs: "**/*.{tsx,ts,jsx,js,css,scss,json,md}"
+alwaysApply: true
+---
+
+# Biryani Master — Asset & Content Sourcing Rules
+
+## Source priority
+1. Restaurant-owned logo, product photographs, interior/exterior photos, menu, and brand assets supplied by the owner.
+2. Restaurant's official web properties and verified social accounts, after confirming the content belongs to the correct branch.
+3. Properly licensed stock photography from Unsplash, Pexels, or another source whose license permits the intended use.
+4. Clearly labeled placeholders until authentic assets are provided.
+
+## Online image requirements
+- You may search online for visual references and licensed food photography.
+- Do not scrape Google Images, hotlink arbitrary Google image results, or assume a Google Maps photo is free to reuse.
+- Do not download copyrighted restaurant, photographer, influencer, or delivery-platform images without permission or a suitable license.
+- Do not use Foodpanda, menu aggregator, review-site, or competitor images as if they were Biryani Master's own dishes.
+- Prefer downloading permitted assets into the project, documenting source URL, creator, and license in an asset credits file.
+- Use stable image URLs or local optimized assets. Avoid brittle third-party image URLs in production.
+- Configure Next.js remote image domains narrowly and only for approved sources.
+- Use next/image with explicit sizes, responsive srcset behavior, width/height or fill with a stable aspect ratio, and descriptive alt text.
+- Use priority loading only for the actual above-the-fold hero image. Lazy-load below-the-fold imagery.
+- Compress images appropriately and use modern formats where supported.
+
+## Authenticity
+- Do not present stock photography as an actual photograph of Biryani Master.
+- If authentic photos are not yet available, use licensed generic Pakistani biryani imagery as illustrative food photography and keep the page free of claims that it depicts the restaurant's actual plate, premises, staff, or kitchen.
+- Do not create fake customer photos, fake Google review screenshots, fake awards, fake press logos, fake chef portraits, or fake restaurant interiors.
+- Do not generate or invent a logo if an official logo exists. If none is supplied, create a clean text-based temporary wordmark and make it easy to replace.
+
+## Content accuracy
+Use these supplied branch details:
+- Name: Biryani Master
+- Address: L Block Road, Block L, Johar Town, Lahore, Pakistan
+- Phone: 0300 8923928
+- Phone link: tel:+923008923928
+- Opening time supplied by owner/listing: 10:00 AM; closing time must be confirmed before publishing.
+
+The official website currently found online may represent other branch/contact details. Do not copy its footer address, phone number, branch information, or opening hours into this Johar Town branch page without verification.
+
+Menu categories found online include Biryani & Pulao, BBQ, BBQ Platters, Karahi & Handi, Paratha Rolls, Tandoor, Drinks, Sides and Desserts. Treat these as research leads, not final verified availability.
+
+- Verify all menu names, serving sizes, options, prices, taxes, deals and availability with the restaurant owner or current branch menu.
+- Do not silently combine menu data from different branches or third-party aggregators.
+- If a price is not confirmed, display "Contact for current price" or omit it rather than inventing one.
+- Do not invent delivery zones, delivery charges, order minimums, payment methods, reservation availability, or delivery partners.
+- Use genuine review text and rating attribution only when verified and permitted.
+- Do not fabricate testimonials or claim a rating without a source and review count.
+
+## Asset documentation
+Create /public/images/README.md or /docs/asset-sources.md listing:
+- Asset filename
+- Source URL
+- Creator / owner
+- License or permission basis
+- Whether it is restaurant-owned, licensed stock, or temporary placeholder

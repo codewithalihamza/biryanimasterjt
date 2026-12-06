@@ -1,0 +1,64 @@
+---
+description: Next.js implementation quality rules for the Biryani Master restaurant website.
+globs: "**/*.{tsx,ts,jsx,js,css,scss,json}"
+alwaysApply: true
+---
+
+# Biryani Master — Next.js Implementation Standards
+
+## Project setup
+- Use the existing project structure and package manager. Do not replace a working setup without a clear reason.
+- If starting fresh, use the current stable Next.js App Router, TypeScript, Tailwind CSS, ESLint, and a consistent package manager.
+- Use Server Components by default. Add "use client" only for genuinely interactive components.
+- Keep components small, composable, typed, and reusable.
+- Use semantic HTML and accessible labels.
+
+## Suggested component organization
+- app/layout.tsx and app/page.tsx for the application shell and homepage.
+- components/layout for header, navigation, footer and mobile navigation.
+- components/sections for hero, featured dishes, menu, story, gallery, reviews and location.
+- components/menu for menu categories, dish rows/cards and filters.
+- components/ui for reusable buttons, dialogs and accessible primitives.
+- lib for constants, formatting and utility functions.
+- public/images for approved local assets.
+
+Adapt to the existing repository rather than forcing this exact structure.
+
+## Functional expectations
+- Navigation links must work and scroll or navigate to the correct destinations.
+- Phone actions must use the supplied tel link.
+- WhatsApp ordering may be offered using the supplied phone number only if the owner confirms WhatsApp is active for orders. If enabled, use a correctly URL-encoded wa.me link and prefilled message.
+- Menu category filters must work.
+- Any cart, checkout, reservation, or order form must be genuinely functional. Do not display fake checkout or payment success.
+- If there is no order-management backend, make the scope clear and implement a real call/message ordering flow rather than pretending an online checkout exists.
+- Use real links for map directions and social accounts only when verified.
+
+## Performance
+- Use next/image for local and approved remote images.
+- Set appropriate image dimensions and responsive sizes.
+- Avoid loading large animation libraries for trivial effects.
+- Lazy-load below-the-fold media.
+- Avoid layout shift and unnecessary client-side JavaScript.
+- Use dynamic imports only when they improve actual loading performance.
+
+## SEO and metadata
+- Add a unique page title and description for Biryani Master in Johar Town, Lahore.
+- Add Open Graph metadata and a suitable social preview image.
+- Use meaningful headings and descriptive image alt text.
+- Add Restaurant / LocalBusiness structured data only with verified fields.
+- Never add invented review ratings, price range, hours, menu items, or social profiles to structured data.
+- Use canonical metadata only when the production domain is known.
+
+## Accessibility
+- Keyboard-accessible navigation, menus and dialogs.
+- Visible focus styles.
+- Proper heading order, form labels, button names and alt text.
+- Sufficient contrast and reduced-motion support.
+- Do not use clickable divs when a semantic button or link is appropriate.
+
+## Completion checks
+- Run lint, typecheck and production build using the project's scripts.
+- Test desktop, tablet and mobile widths.
+- Test all visible links, buttons, menu filters and phone actions.
+- Check for broken images, console errors, overflow and layout shifts.
+- Do not claim features are complete if they are only visual placeholders.

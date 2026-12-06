@@ -1,0 +1,84 @@
+---
+description: Biryani Master brand identity and premium restaurant visual design.
+globs: "**/*.{tsx,ts,jsx,js,css,scss}"
+alwaysApply: true
+---
+
+# Biryani Master — Brand & Visual Design
+
+Design a distinctive, premium, appetizing digital experience for Biryani Master, the Pakistani desi-food restaurant at L Block Road, Block L, Johar Town, Lahore.
+
+## Brand direction
+- Brand: Biryani Master
+- Positioning: approachable, quality-focused Pakistani biryani and desi food restaurant.
+- Personality: bold, warm, energetic, hospitable, confident, food-first.
+- The website should feel like a professional hospitality brand, not a generic AI landing page or an over-luxury fine-dining template.
+- Lead with biryani and the real menu. The food is the hero.
+
+## Visual identity
+Use a warm, rich palette with restraint:
+- Deep spice brown: #2A170F
+- Roasted charcoal: #211A16
+- Saffron: #E4A52B
+- Warm cream: #FFF7E9
+- Chili red: #A83B2B
+- Muted herb green: #596548
+
+Create reusable CSS variables / Tailwind theme tokens. Use cream backgrounds for editorial sections and deep brown sections for high-impact moments. Saffron is an accent, not a background for everything. Avoid generic purple/blue gradients, shiny gold effects, and excessive gradients.
+
+## Typography
+- Use a distinctive editorial display face for headings, such as DM Serif Display, Playfair Display, or Cormorant Garamond.
+- Pair it with a clear, modern sans-serif such as DM Sans, Manrope, or Plus Jakarta Sans.
+- Use no more than two font families.
+- Maintain readable body text, strong hierarchy, careful line lengths, and consistent weights.
+- Ensure Urdu/Arabic text, if used, has an appropriate readable font and correct shaping.
+
+## Art direction
+- Use authentic Pakistani food photography: close-up biryani rice texture, visible chicken/tikka, steam, handi, raita, fresh salad, rolls, BBQ and tandoor items that are actually on the menu.
+- Prefer real Biryani Master photographs and logo assets supplied by the restaurant.
+- Use warm natural light, appetizing color, thoughtful crops, and consistent aspect ratios.
+- Do not use generic western fine-dining imagery, unrelated cuisine, fake restaurant interiors, or images that imply a dish is available when it is not.
+- Never invent the restaurant's heritage, founder story, awards, chefs, sourcing claims, or customer testimonials.
+
+## Layout principles
+- Create a strong first viewport with a clear brand statement, a striking biryani image, and obvious menu/order actions.
+- Use editorial composition, intentional asymmetry, generous whitespace, and varied section layouts.
+- Avoid putting every section in rounded cards.
+- Avoid repetitive three-card feature rows, excessive borders, shadows, pill buttons, and decorative icons.
+- Keep the experience appetizing, confident, and easy to scan.
+
+## Required customer journey
+1. Discover the restaurant and its food.
+2. Explore popular dishes and the menu.
+3. Understand available ordering options.
+4. Call or message the restaurant to order.
+5. Find the Johar Town location and opening hours.
+
+## Suggested page sections
+- Announcement strip for delivery / ordering information only if confirmed.
+- Header with logo, menu navigation, and prominent Order / Call CTA.
+- Hero with strong food photography and concise copy.
+- Signature biryani / popular dishes.
+- Menu categories with clear names, descriptions and verified prices.
+- BBQ, rolls and sides highlights where supported by the real menu.
+- Restaurant / food story only using supplied factual information.
+- Food photography gallery.
+- Customer reviews only from verified sources and with accurate attribution.
+- Location, contact, opening hours, map and directions.
+- Footer with phone, address, social links and navigation.
+
+## Responsive behavior
+- Design mobile-first, not desktop-shrunk.
+- Make the mobile menu elegant and usable.
+- Keep call/order actions easy to reach.
+- Prevent horizontal overflow.
+- Ensure food image focal points remain visible at every breakpoint.
+- Use accessible touch targets and readable type sizes.
+
+## Motion
+- Use restrained Motion animations for reveal, hover, navigation and image transitions.
+- Avoid scroll hijacking, excessive parallax, bouncing elements, cursor gimmicks and animation that delays content.
+- Respect prefers-reduced-motion.
+
+## Quality bar
+The result should feel custom-designed for Biryani Master. Every color, image, typeface, section and interaction must support the brand and customer journey. Review mobile, tablet and desktop and refine anything that looks generic, crowded, inconsistent or unfinished.
