@@ -3,7 +3,7 @@ import {
   getMenuItem,
   signatureDishIds,
 } from "@/data/menu";
-import { formatPriceLabel } from "@/lib/format";
+import { formatPKR } from "@/lib/format";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function SignatureDishes() {
@@ -96,11 +96,7 @@ export function SignatureDishes() {
                           : "font-semibold text-[var(--chili)]"
                       }
                     >
-                      {formatPriceLabel(
-                        dish.price,
-                        dish.priceMin,
-                        dish.priceMax,
-                      )}
+                      {formatPKR(dish.price)}
                     </p>
                     <a
                       href="#menu"

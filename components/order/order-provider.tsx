@@ -74,11 +74,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         return {
           item,
           quantity: line.quantity,
-          lineTotal: unit !== null ? unit * line.quantity : null,
-          priceNote:
-            item.hasVariants && item.priceMin !== undefined
-              ? "Price may vary by portion — confirm on call"
-              : undefined,
+          lineTotal: unit * line.quantity,
         };
       })
       .filter(Boolean) as OrderContextValue["resolvedLines"];

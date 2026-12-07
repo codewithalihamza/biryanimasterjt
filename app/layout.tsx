@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { OrderProvider } from "@/components/order/order-provider";
+import { googleListing } from "@/data/google-reviews";
 import { restaurant } from "@/data/restaurant";
 import "./globals.css";
 
@@ -87,6 +88,12 @@ function RestaurantJsonLd() {
       },
     ],
     image: "https://biryanimaster.pk/wp-content/uploads/2025/12/cropped-logo.png",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: googleListing.rating,
+      bestRating: 5,
+      ratingCount: 2600,
+    },
   };
 
   return (

@@ -24,8 +24,6 @@ export function CheckoutForm() {
   const { resolvedLines, total, clear } = useOrder();
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
 
-  const hasPricedGap = resolvedLines.some((line) => line.lineTotal === null);
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (resolvedLines.length === 0) {
@@ -299,12 +297,6 @@ export function CheckoutForm() {
             {resolvedLines.length > 0 ? formatPKR(total) : "—"}
           </span>
         </div>
-        {hasPricedGap ? (
-          <p className="mt-3 text-xs text-[var(--muted)]">
-            Some items need price confirmation by phone. Biryani & Pulao totals
-            above use verified branch prices.
-          </p>
-        ) : null}
         <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
           Questions? Call{" "}
           {restaurant.phones.map((p, i) => (

@@ -44,7 +44,7 @@ export const restaurant = {
   announcement:
     "Freshly prepared. Full of flavour. Made for your cravings.",
   menuNote:
-    "Biryani & Pulao prices below are verified for this Johar Town branch (single and double portions). Other categories may vary — call to confirm before ordering.",
+    "All prices below are verified for this Johar Town branch. Each dish is listed as single or double portion.",
 } as const;
 
 export const navLinks = [
@@ -52,6 +52,7 @@ export const navLinks = [
   { label: "Our Menu", href: "#menu" },
   { label: "About", href: "#about" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Reviews", href: "#reviews" },
   { label: "Delivery", href: "/order" },
   { label: "Contact", href: "#contact" },
 ] as const;

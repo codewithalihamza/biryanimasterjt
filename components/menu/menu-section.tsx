@@ -1,110 +1,77 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Plus } from "lucide-react";
-import {
-  menuCategories,
-  menuItems,
-  type MenuCategoryId,
-  type MenuItem,
-} from "@/data/menu";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
-import { formatPriceLabel } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { formatPKR } from "@/lib/format";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { useOrder } from "@/components/order/order-provider";
-import { DishDialog } from "./dish-dialog";
+import { Button } from "@/components/ui/button";
+import { MenuItemAddButton } from "./menu-item-add-button";
+
+const lowestPrice = Math.min(...menuItems.map((item) => item.price));
 
 export function MenuSection() {
-  const [activeCategory, setActiveCategory] =
-    useState<MenuCategoryId>("biryani-pulao");
-  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const { addItem } = useOrder();
-
-  const filteredItems = useMemo(
-    () => menuItems.filter((item) => item.category === activeCategory),
-    [activeCategory],
-  );
-
-  const activeMeta = menuCategories.find((c) => c.id === activeCategory);
-
-  const openDish = (item: MenuItem) => {
-    setSelectedItem(item);
-    setDialogOpen(true);
-  };
-
   return (
-    <section id="menu" className="bg-[var(--cream)] py-16 sm:py-20 lg:py-24">
+    <section id="menu" className="relative bg-[var(--cream)] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Our menu"
-          title="Explore biryani, BBQ, and desi favourites."
-          description="Filter by category, add items to your order list, then request cash on delivery or call Biryani Master Johar Town to confirm your order."
-        />
-        <p className="mt-4 max-w-3xl text-sm text-[var(--muted)]">
-          {restaurant.menuNote}
-        </p>
-        {activeCategory === "biryani-pulao" ? (
-          <p className="mt-3 max-w-3xl border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed text-[var(--spice-brown)]">
-            {restaurant.cateringNote}
-          </p>
-        ) : null}
-
-        <div className="mt-10 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {menuCategories.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => setActiveCategory(category.id)}
-              className={cn(
-                "shrink-0 border px-4 py-2.5 text-sm font-medium transition-colors",
-                activeCategory === category.id
-                  ? "border-[var(--spice-brown)] bg-[var(--spice-brown)] text-[var(--cream)]"
-                  : "border-[var(--border-strong)] bg-transparent text-[var(--spice-brown)] hover:bg-[var(--surface)]",
-              )}
-            >
-              {category.label}
-            </button>
-          ))}
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            className="max-w-xl"
+            eyebrow="Our menu"
+            title="Biryani & pulao — full Johar Town menu."
+            description="Tap any dish for details, then add to your order list or request cash on delivery."
+          />
+          <div className="flex shrink-0 flex-wrap gap-3 border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                Dishes
+              </p>
+              <p className="font-display text-2xl text-[var(--spice-brown)]">
+                {menuItems.length}
+              </p>
+            </div>
+            <div className="w-px bg-[var(--border)]" aria-hidden />
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                From
+              </p>
+              <p className="font-display text-2xl text-[var(--chili)]">
+                {formatPKR(lowestPrice)}
+              </p>
+            </div>
+          </div>
         </div>
 
-        {activeMeta ? (
-          <p className="mt-6 text-sm text-[var(--muted)]">{activeMeta.description}</p>
-        ) : null}
+        <p className="mt-6 max-w-3xl text-sm text-[var(--muted)]">
+          {restaurant.menuNote}
+        </p>
+        <p className="mt-3 max-w-3xl border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed text-[var(--spice-brown)]">
+          {restaurant.cateringNote}
+        </p>
 
-        <ul className="mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          {filteredItems.map((item) => (
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {menuItems.map((item) => (
             <li key={item.id}>
-              <div className="grid gap-4 py-5 sm:grid-cols-[5.5rem_1fr_auto] sm:items-center sm:gap-6">
-                <button
-                  type="button"
-                  onClick={() => openDish(item)}
-                  className="relative hidden aspect-square w-full overflow-hidden sm:block"
-                  aria-label={`View details for ${item.name}`}
-                >
+              <Link
+                href={`/menu/${item.id}`}
+                className="group flex h-full flex-col overflow-hidden border border-[var(--border)] bg-[var(--cream)] shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-[var(--spice-brown)]/30 hover:shadow-md"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface)]">
                   {item.image ? (
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={item.name}
                       fill
-                      sizes="88px"
-                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                  ) : (
-                    <div className="flex h-full items-center justify-center bg-[var(--surface)] text-[10px] uppercase tracking-widest text-[var(--muted)]">
-                      {activeMeta?.label.split(" ")[0]}
-                    </div>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openDish(item)}
-                  className="text-left"
-                >
-                  <h3 className="font-display text-xl text-[var(--spice-brown)]">
+                  ) : null}
+                  <span className="absolute left-3 top-3 bg-[var(--charcoal)]/85 px-2.5 py-1 text-xs font-semibold text-[var(--cream)]">
+                    {formatPKR(item.price)}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 className="font-display text-xl text-[var(--spice-brown)] group-hover:text-[var(--chili)]">
                     {item.name}
                   </h3>
                   {item.nameUrdu ? (
@@ -116,39 +83,31 @@ export function MenuSection() {
                       {item.nameUrdu}
                     </p>
                   ) : null}
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
+                  <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[var(--muted)]">
                     {item.description}
                   </p>
-                  <p className="mt-2 font-semibold text-[var(--chili)] sm:hidden">
-                    {formatPriceLabel(item.price, item.priceMin, item.priceMax)}
-                  </p>
-                </button>
-
-                <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:justify-center">
-                  <p className="hidden font-semibold text-[var(--chili)] sm:block">
-                    {formatPriceLabel(item.price, item.priceMin, item.priceMax)}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => addItem(item.id)}
-                    className="inline-flex items-center gap-2 border border-[var(--border-strong)] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--spice-brown)] transition-colors hover:border-[var(--spice-brown)] hover:bg-[var(--surface)]"
-                    aria-label={`Add ${item.name} to order list`}
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add
-                  </button>
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[var(--spice-brown)]">
+                      View dish
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                    <MenuItemAddButton itemId={item.id} itemName={item.name} />
+                  </div>
                 </div>
-              </div>
+              </Link>
             </li>
           ))}
         </ul>
-      </div>
 
-      <DishDialog
-        item={selectedItem}
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-      />
+        <div className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <Button asChild size="lg">
+            <Link href="/order">Order delivery (COD)</Link>
+          </Button>
+          <Button asChild variant="secondary" size="lg">
+            <a href={restaurant.phone.tel}>Call to order</a>
+          </Button>
+        </div>
+      </div>
     </section>
   );
 }
