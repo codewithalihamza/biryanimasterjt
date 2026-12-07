@@ -1,20 +1,20 @@
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { OrderProvider } from "@/components/order/order-provider";
 import { googleListing } from "@/data/google-reviews";
 import { restaurant } from "@/data/restaurant";
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Adamina, Poppins } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const poppins = Poppins({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const dmSerif = DM_Serif_Display({
+const adamina = Adamina({
   variable: "--font-dm-serif",
   weight: "400",
   subsets: ["latin"],
@@ -106,12 +106,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${dmSerif.variable} h-full scroll-smooth`}
+      className={`${poppins.variable} ${adamina.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full flex flex-col antialiased">
         <RestaurantJsonLd />
         <OrderProvider>
-          <AnnouncementBar />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

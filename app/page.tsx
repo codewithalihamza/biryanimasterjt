@@ -1,4 +1,3 @@
-import { BbqSection } from "@/components/sections/bbq-section";
 import { BrandIntro } from "@/components/sections/brand-intro";
 import { FinalCta } from "@/components/sections/final-cta";
 import { GallerySection } from "@/components/sections/gallery-section";
@@ -13,10 +12,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <BrandIntro />
-      <SignatureDishes />
       <MenuSection />
-      <BbqSection />
+      <SignatureDishes />
+      <BrandIntro />
       <GallerySection />
       <ReviewsSection />
       <WhySection />

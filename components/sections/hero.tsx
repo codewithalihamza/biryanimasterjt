@@ -2,32 +2,105 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Phone } from "lucide-react";
+import { ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { restaurant } from "@/data/restaurant";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+
+const heroSlides = [
+  {
+    src: "/images/hero-biryani.jpg",
+    alt: "Chicken biryani in a clay pot — illustrative food photography",
+  },
+  {
+    src: "/images/chicken-biryani.jpg",
+    alt: "Biryani rice in a bowl — illustrative food photography",
+  },
+  {
+    src: "/images/beef-biryani.jpg",
+    alt: "Biryani on a plate — illustrative food photography",
+  },
+  {
+    src: "/images/bbq-platter.jpg",
+    alt: "Grilled platter — illustrative food photography",
+  },
+] as const;
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
+
+  const showSlide = (next: number) => {
+    setIndex((next + heroSlides.length) % heroSlides.length);
+  };
 
   return (
     <section
       id="home"
-      className="relative min-h-[min(92vh,56rem)] overflow-hidden bg-[var(--charcoal)]"
+      className="relative min-h-[min(58vh,32rem)] overflow-hidden bg-[var(--charcoal)]"
     >
       <div className="absolute inset-0">
-        <Image
-          src="/images/hero-biryani.jpg"
-          alt="Aromatic chicken biryani in a traditional serving pot — illustrative food photography"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_42%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1a120c]/92 via-[#211a16]/72 to-[#211a16]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#211a16]/80 via-transparent to-[#211a16]/30" />
+        {heroSlides.map((slide, slideIndex) => (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={slideIndex === index ? slide.alt : ""}
+            fill
+            priority={slideIndex === 0}
+            sizes="100vw"
+            className={`object-cover object-[center_42%] transition-opacity duration-700 ${
+              slideIndex === index ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1a120c]/75 via-[#211a16]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#211a16]/55 via-transparent to-transparent" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[min(92vh,56rem)] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
+      <div className="absolute left-3 top-[28%] z-10 sm:left-5">
+        <button
+          type="button"
+          onClick={() => showSlide(index - 1)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden />
+        </button>
+      </div>
+      <div className="absolute right-3 top-[28%] z-10 sm:right-5">
+        <button
+          type="button"
+          onClick={() => showSlide(index + 1)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
+          aria-label="Next slide"
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden />
+        </button>
+      </div>
+      <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {heroSlides.map((slide, slideIndex) => (
+          <button
+            key={slide.src}
+            type="button"
+            onClick={() => showSlide(slideIndex)}
+            className={`h-2.5 w-2.5 rounded-full ${
+              slideIndex === index ? "bg-white" : "bg-white/45"
+            }`}
+            aria-label={`Go to slide ${slideIndex + 1}`}
+            aria-current={slideIndex === index ? "true" : undefined}
+          />
+        ))}
+      </div>
+
+      <div className="relative mx-auto flex min-h-[min(58vh,32rem)] max-w-7xl flex-col justify-end px-4 pb-16 pt-16 sm:px-6 sm:pb-16 lg:px-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}

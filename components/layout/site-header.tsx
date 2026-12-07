@@ -2,26 +2,17 @@
 
 import Link from "next/link";
 import { BrandWordmark } from "@/components/layout/brand-wordmark";
-import { Menu, Phone, ShoppingBag } from "lucide-react";
+import { Menu, Phone, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks, restaurant } from "@/data/restaurant";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { useOrder } from "@/components/order/order-provider";
 import { OrderSheet } from "@/components/order/order-sheet";
 
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const { itemCount } = useOrder();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -32,114 +23,78 @@ export function SiteHeader() {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-40 transition-[background,box-shadow,border-color] duration-300",
-          scrolled
-            ? "border-b border-[var(--border)] bg-[var(--cream)]/95 shadow-sm backdrop-blur-md"
-            : "border-b border-transparent bg-[var(--cream)]",
-        )}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <BrandWordmark onNavigate={() => setMobileOpen(false)} />
-
-          <nav
-            className="hidden items-center gap-8 lg:flex"
-            aria-label="Primary"
-          >
-            {navLinks.map((link) =>
-              link.href.startsWith("/") ? (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm font-medium text-[var(--spice-brown)]/85 transition-colors hover:text-[var(--chili)]"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm font-medium text-[var(--spice-brown)]/85 transition-colors hover:text-[var(--chili)]"
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
-          </nav>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setOrderOpen(true)}
-              className="relative hidden items-center gap-2 rounded-sm border border-[var(--border-strong)] px-3 py-2 text-sm font-medium text-[var(--spice-brown)] hover:bg-[var(--surface)] sm:inline-flex"
-              aria-label="Open order summary"
-            >
-              <ShoppingBag className="h-4 w-4" aria-hidden />
-              Order list
-              {itemCount > 0 ? (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center bg-[var(--chili)] px-1 text-[10px] font-bold text-white">
-                  {itemCount}
-                </span>
-              ) : null}
-            </button>
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/order">
-                <Phone className="h-4 w-4" aria-hidden />
-                Order Now
-              </Link>
-            </Button>
-            <button
-              type="button"
-              className="inline-flex items-center justify-center p-2 text-[var(--spice-brown)] lg:hidden"
-              onClick={() => setMobileOpen(true)}
-              aria-expanded={mobileOpen}
-              aria-label="Open menu"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
+      <header className="relative bg-[var(--orange)]">
+        <div className="mx-auto grid min-h-[5.75rem] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:min-h-[6.5rem] sm:px-6">
+          <div className="flex flex-col justify-self-start gap-0.5">
+            {restaurant.phones.map((phone, index) => (
+              <a
+                key={phone.tel}
+                href={phone.tel}
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink)] sm:text-sm"
+              >
+                {index === 0 ? (
+                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                ) : (
+                  <span className="inline-block w-3.5" aria-hidden />
+                )}
+                {phone.display}
+              </a>
+            ))}
           </div>
+
+          <BrandWordmark className="justify-self-center" />
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-self-end gap-2 p-2 text-[var(--ink)]"
+            onClick={() => setMobileOpen(true)}
+            aria-expanded={mobileOpen}
+            aria-label="Open site menu"
+          >
+            <Menu className="h-6 w-6" />
+            <span className="hidden text-sm font-semibold sm:inline">Menu</span>
+          </button>
         </div>
       </header>
 
       <div
         className={cn(
-          "fixed inset-0 z-50 lg:hidden",
+          "fixed inset-0 z-50",
           mobileOpen ? "pointer-events-auto" : "pointer-events-none",
         )}
       >
         <div
           className={cn(
-            "absolute inset-0 bg-[var(--charcoal)]/50 transition-opacity",
+            "absolute inset-0 bg-black/40 transition-opacity",
             mobileOpen ? "opacity-100" : "opacity-0",
           )}
           onClick={() => setMobileOpen(false)}
         />
         <div
           className={cn(
-            "absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col bg-[var(--cream)] px-6 py-6 shadow-xl transition-transform duration-300",
+            "absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col bg-white px-6 py-6 shadow-xl transition-transform duration-300",
             mobileOpen ? "translate-x-0" : "translate-x-full",
           )}
         >
           <div className="mb-8 flex items-center justify-between">
-            <span className="font-display text-lg text-[var(--spice-brown)]">
-              Menu
-            </span>
+            <span className="font-display text-xl text-[var(--ink)]">Biryani Master</span>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="text-sm font-medium text-[var(--muted)]"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--muted)]"
+              aria-label="Close menu"
             >
+              <X className="h-4 w-4" />
               Close
             </button>
           </div>
-          <nav className="flex flex-col gap-4" aria-label="Mobile">
+          <nav className="flex flex-col gap-4" aria-label="Site">
             {navLinks.map((link) =>
               link.href.startsWith("/") ? (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-lg font-medium text-[var(--spice-brown)]"
+                  className="text-lg font-medium text-[var(--ink)]"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
@@ -148,7 +103,7 @@ export function SiteHeader() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-lg font-medium text-[var(--spice-brown)]"
+                  className="text-lg font-medium text-[var(--ink)]"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
@@ -157,23 +112,35 @@ export function SiteHeader() {
             )}
           </nav>
           <div className="mt-auto flex flex-col gap-3 pt-8">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => {
-                setMobileOpen(false);
-                setOrderOpen(true);
-              }}
-            >
-              <ShoppingBag className="h-4 w-4" />
-              Order list ({itemCount})
-            </Button>
-            <Button asChild>
-              <Link href="/order">Delivery (COD)</Link>
-            </Button>
+            {restaurant.phones.map((phone) => (
+              <a
+                key={phone.tel}
+                href={phone.tel}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink)]"
+              >
+                <Phone className="h-4 w-4 text-[var(--orange)]" />
+                {phone.display}
+              </a>
+            ))}
           </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setOrderOpen(true)}
+        className="fixed bottom-5 right-4 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--orange)] text-[var(--ink)] shadow-[0_8px_24px_rgba(241,134,51,0.45)] transition-transform hover:scale-105 sm:right-6"
+        aria-label={
+          itemCount > 0
+            ? `Open order list, ${itemCount} ${itemCount === 1 ? "item" : "items"}`
+            : "Open order list"
+        }
+      >
+        <ShoppingBag className="h-7 w-7" aria-hidden />
+        <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-black px-1 text-xs font-bold text-white">
+          {itemCount}
+        </span>
+      </button>
 
       <OrderSheet open={orderOpen} onClose={() => setOrderOpen(false)} />
     </>

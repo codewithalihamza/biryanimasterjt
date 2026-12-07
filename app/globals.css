@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --spice-brown: #2a170f;
-  --charcoal: #211a16;
-  --accent: #e4a52b;
-  --accent-hover: #cf9424;
-  --accent-foreground: #211a16;
-  --cream: #fff7e9;
-  --chili: #a83b2b;
-  --herb: #596548;
-  --background: var(--cream);
-  --foreground: var(--spice-brown);
-  --muted: #5c4a40;
-  --surface: #f3e8d4;
-  --border: #e6d9c3;
-  --border-strong: #d4c3a8;
+  /* Matched to biryanimaster.pk: orange storefront, black type, white page */
+  --orange: #f18633;
+  --orange-deep: #e0782a;
+  --ink: #1b1b1b;
+  --spice-brown: #1b1b1b;
+  --charcoal: #1a1a1a;
+  --accent: var(--orange);
+  --accent-hover: var(--orange-deep);
+  --accent-foreground: #1b1b1b;
+  --cream: #ffffff;
+  --chili: var(--orange);
+  --herb: #3d6b4f;
+  --background: #ffffff;
+  --foreground: #3c3c3c;
+  --muted: #5c5c5c;
+  --nav: #444444;
+  --surface: #fff6ee;
+  --border: #f0e6dc;
+  --border-strong: #e7d5c6;
 }
 
 @theme inline {
@@ -42,6 +47,14 @@ body {
 
 .font-display {
   font-family: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+}
+
+.category-scroll {
+  scrollbar-width: none;
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {

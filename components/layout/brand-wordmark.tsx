@@ -23,7 +23,7 @@ export function BrandWordmark({
       height={isFooter ? 56 : 48}
       className={cn(
         "w-auto",
-        isFooter ? "mb-4 h-10 brightness-110" : "h-9 sm:h-10",
+        isFooter ? "mb-4 h-16" : "h-[4.5rem] sm:h-24",
       )}
       priority={!isFooter}
     />

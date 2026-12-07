@@ -25,7 +25,7 @@ export function MenuItemAddButton({
         type="button"
         onClick={() => addItem(itemId)}
         className={cn(
-          "inline-flex w-full items-center justify-center gap-2 bg-[var(--chili)] px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[var(--spice-brown)] sm:w-auto",
+          "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--orange)] px-6 py-3.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--orange-deep)] sm:w-auto",
           className,
         )}
       >
@@ -44,7 +44,7 @@ export function MenuItemAddButton({
         addItem(itemId);
       }}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 border border-[var(--spice-brown)] bg-[var(--spice-brown)] px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--cream)] transition-colors hover:bg-[var(--charcoal)]",
+        "inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--orange)] px-5 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--orange-deep)]",
         className,
       )}
       aria-label={`Add ${itemName} to order list`}

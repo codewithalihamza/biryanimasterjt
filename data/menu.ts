@@ -23,6 +23,107 @@ export const menuCategories: {
   },
 ];
 
+/**
+ * Menu tabs. Only Biryani & Pulao has verified Johar Town prices.
+ * Other photos are illustrative stock, not this branch's plates.
+ */
+export const browseCategories: {
+  id: string;
+  label: string;
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  showBbqHighlights?: boolean;
+}[] = [
+  {
+    id: "biryani-pulao",
+    label: "Biryani & Pulao",
+    summary:
+      "Verified single and double portion prices for Biryani Master, Johar Town.",
+  },
+  {
+    id: "bbq",
+    label: "BBQ",
+    summary: "Boti, kabab, and tikka from the grill. Call for today’s portions and prices.",
+    image: "/images/malai-boti.jpg",
+    imageAlt: "Grilled meat on a plate — illustrative photography",
+    showBbqHighlights: true,
+  },
+  {
+    id: "bbq-platter",
+    label: "BBQ Platter",
+    summary: "Sharing platters for the table. Call to confirm size and price.",
+    image: "/images/bbq-platter.jpg",
+    imageAlt: "Grilled platter — illustrative photography",
+  },
+  {
+    id: "karahi-handi",
+    label: "Karahi & Handi",
+    summary:
+      "Karahi and handi are cooked to order. Call for the Johar Town list and prices.",
+    image: "/images/biryani-karahi.webp",
+    imageAlt: "Karahi with rice",
+  },
+  {
+    id: "fish",
+    label: "Fish",
+    summary: "Ask the Johar Town branch which fish dishes are on today.",
+    image: "/images/fish.jpg",
+    imageAlt: "Spiced grilled fish — illustrative photography",
+  },
+  {
+    id: "tandoor",
+    label: "Tandoor",
+    summary: "Tandoor items vary by day. Call for what is coming out of the oven.",
+    image: "/images/tandoor-naan.jpg",
+    imageAlt: "Garlic naan — illustrative photography",
+  },
+  {
+    id: "drinks",
+    label: "Drinks",
+    summary: "Coke, 7UP, and Next. Call the branch for the current bottle size and price.",
+  },
+  {
+    id: "rice",
+    label: "Rice",
+    summary:
+      "Larger rice orders for gatherings. Call the branch for deg sizes and prices.",
+    image: "/images/chicken-pulao.jpg",
+    imageAlt: "Chicken pulao",
+  },
+];
+
+/** Soft drinks sold at the branch. Prices are confirmed by phone. Photos are generic stock, not brand packaging. */
+export const drinkItems: {
+  id: string;
+  name: string;
+  image: string;
+  imageAlt: string;
+  priceLabel: string;
+}[] = [
+  {
+    id: "coke",
+    name: "Coke",
+    image: "/images/drink-cola.jpg",
+    imageAlt: "A glass of cola with ice — illustrative photography",
+    priceLabel: "Contact for current price",
+  },
+  {
+    id: "7up",
+    name: "7UP",
+    image: "/images/drink-lime.jpg",
+    imageAlt: "A glass of lime soda — illustrative photography",
+    priceLabel: "Contact for current price",
+  },
+  {
+    id: "next",
+    name: "Next",
+    image: "/images/drink-soda.jpg",
+    imageAlt: "A glass of sparkling soda — illustrative photography",
+    priceLabel: "Contact for current price",
+  },
+];
+
 export const signatureDishIds = [
   "double-chicken-pulao",
   "double-chicken-biryani",

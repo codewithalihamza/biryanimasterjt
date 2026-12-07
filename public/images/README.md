@@ -19,6 +19,12 @@ Photographs in this folder are **illustrative or restaurant-supplied food photog
 | `seekh-kebab.jpg` | Stock | https://unsplash.com/photos/dc9bb6258143 | Unsplash contributor | Unsplash License |
 | `paratha-roll.jpg` | Stock | https://unsplash.com/photos/6818013e1d4f | Unsplash contributor | Unsplash License |
 | `raitasalad.jpg` | Stock | https://unsplash.com/photos/a57141f2eefd | Unsplash contributor | Unsplash License |
+| `fish.jpg` | Stock | https://www.pexels.com/photo/a-plate-with-fish-and-vegetables-on-it-17598324/ | Shameel mukkath / Pexels | Pexels License |
+| `tandoor-naan.jpg` | Stock | https://www.pexels.com/photo/flavorful-garlic-naan-bread-close-up-30203311/ | Nosh Caterers / Pexels | Pexels License |
+| `drinks.jpg` | Stock | https://www.pexels.com/photo/cold-drink-in-a-glass-18142603/ | Denys Gromov / Pexels | Pexels License |
+| `drink-cola.jpg` | Stock | https://www.pexels.com/photo/cola-with-ice-in-glass-20045266/ | Abdullah Alsaibaie / Pexels | Pexels License |
+| `drink-lime.jpg` | Stock | https://www.pexels.com/photo/photograph-of-a-glass-with-soda-water-4045205/ | prasannabaarathi / Pexels | Pexels License |
+| `drink-soda.jpg` | Stock | https://www.pexels.com/photo/close-up-of-cola-being-poured-into-a-glass-with-ice-cubes-16404143/ | Volker Thimm / Pexels | Pexels License |
 
 Original uploads are kept in `public/images/new/` for reference.
 
