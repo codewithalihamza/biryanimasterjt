@@ -49,9 +49,9 @@ export const restaurant = {
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Our Menu", href: "#menu" },
-  { label: "About", href: "#about" },
   { label: "Gallery", href: "#gallery" },
   { label: "Reviews", href: "#reviews" },
-  { label: "Delivery", href: "/order" },
   { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about" },
+  { label: "Delivery", href: "/order" },
 ] as const;
