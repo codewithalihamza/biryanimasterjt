@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { restaurant } from "@/data/restaurant";
 import { formatPKR } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import Link from "next/link";
 import { useOrder } from "./order-provider";
 
 type OrderSheetProps = {
@@ -146,18 +146,7 @@ export function OrderSheet({ open, onClose }: OrderSheetProps) {
             <Button asChild size="lg" variant={resolvedLines.length > 0 ? "secondary" : "primary"} className="w-full">
               <a href={restaurant.phone.tel}>Call to place order</a>
             </Button>
-            {orderSummaryText ? (
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full"
-                onClick={() => {
-                  void navigator.clipboard?.writeText(orderSummaryText);
-                }}
-              >
-                Copy order message
-              </Button>
-            ) : null}
+
             {resolvedLines.length > 0 ? (
               <Button
                 type="button"

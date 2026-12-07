@@ -124,15 +124,6 @@ export const drinkItems: {
   },
 ];
 
-export const signatureDishIds = [
-  "double-chicken-pulao",
-  "double-chicken-biryani",
-  "tikka-biryani",
-  "malai-boti-biryani",
-  "double-beef-pulao",
-  "single-plain-biryani",
-] as const;
-
 /** Order menu — biryani & pulao only (verified prices). */
 export const menuItems: MenuItem[] = [
   {

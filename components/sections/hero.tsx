@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { restaurant } from "@/data/restaurant";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
@@ -65,26 +65,6 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#211a16]/55 via-transparent to-transparent" />
       </div>
 
-      <div className="absolute left-3 top-[28%] z-10 sm:left-5">
-        <button
-          type="button"
-          onClick={() => showSlide(index - 1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden />
-        </button>
-      </div>
-      <div className="absolute right-3 top-[28%] z-10 sm:right-5">
-        <button
-          type="button"
-          onClick={() => showSlide(index + 1)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden />
-        </button>
-      </div>
       <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
         {heroSlides.map((slide, slideIndex) => (
           <button
