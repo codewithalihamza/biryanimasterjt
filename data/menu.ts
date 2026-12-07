@@ -105,7 +105,7 @@ export const menuItems: MenuItem[] = [
     description: "Single portion plain biryani rice — pair with BBQ or sides.",
     category: "biryani-pulao",
     price: 200,
-    image: "/images/pulao.jpg",
+    image: "/images/plain-biryani.jpg",
   },
   {
     id: "double-plain-biryani",
@@ -114,7 +114,7 @@ export const menuItems: MenuItem[] = [
     description: "Double portion plain biryani rice.",
     category: "biryani-pulao",
     price: 300,
-    image: "/images/pulao.jpg",
+    image: "/images/plain-biryani.jpg",
   },
   {
     id: "single-chicken-pulao",
@@ -123,7 +123,7 @@ export const menuItems: MenuItem[] = [
     description: "Single portion mild, aromatic chicken pulao.",
     category: "biryani-pulao",
     price: 320,
-    image: "/images/pulao.jpg",
+    image: "/images/chicken-pulao.jpg",
   },
   {
     id: "double-chicken-pulao",
@@ -132,7 +132,7 @@ export const menuItems: MenuItem[] = [
     description: "Double portion chicken pulao.",
     category: "biryani-pulao",
     price: 470,
-    image: "/images/pulao.jpg",
+    image: "/images/chicken-pulao.jpg",
   },
   {
     id: "single-plain-pulao",
@@ -141,7 +141,7 @@ export const menuItems: MenuItem[] = [
     description: "Single portion plain pulao rice.",
     category: "biryani-pulao",
     price: 200,
-    image: "/images/pulao.jpg",
+    image: "/images/plain-pulao.jpg",
   },
   {
     id: "double-plain-pulao",
@@ -150,7 +150,7 @@ export const menuItems: MenuItem[] = [
     description: "Double portion plain pulao rice.",
     category: "biryani-pulao",
     price: 300,
-    image: "/images/pulao.jpg",
+    image: "/images/plain-pulao.jpg",
   },
   {
     id: "single-beef-pulao",
@@ -177,7 +177,7 @@ export const menuItems: MenuItem[] = [
     description: "Smoky chicken tikka layered with seasoned biryani rice.",
     category: "biryani-pulao",
     price: 500,
-    image: "/images/tikka.jpg",
+    image: "/images/tikka-biryani.webp",
   },
   {
     id: "malai-boti-biryani",
@@ -217,7 +217,7 @@ export const menuItems: MenuItem[] = [
     priceMin: 470,
     priceMax: 940,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   {
     id: "spicy-boti",
@@ -296,7 +296,7 @@ export const menuItems: MenuItem[] = [
     category: "bbq",
     price: 450,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   // BBQ Platters
   {
@@ -324,7 +324,7 @@ export const menuItems: MenuItem[] = [
     priceMin: 1100,
     priceMax: 2000,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   {
     id: "chicken-white-karahi",
@@ -334,7 +334,7 @@ export const menuItems: MenuItem[] = [
     priceMin: 1150,
     priceMax: 2100,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   {
     id: "chicken-handi",
@@ -343,7 +343,7 @@ export const menuItems: MenuItem[] = [
     category: "karahi-handi",
     price: 1200,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   {
     id: "chicken-makhni-handi",
@@ -352,7 +352,7 @@ export const menuItems: MenuItem[] = [
     category: "karahi-handi",
     price: 1350,
     hasVariants: true,
-    image: "/images/tikka.jpg",
+    image: "/images/malai-boti.jpg",
   },
   // Paratha Rolls
   {

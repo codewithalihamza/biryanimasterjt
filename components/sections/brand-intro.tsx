@@ -9,7 +9,7 @@ export function BrandIntro() {
         <div className="relative">
           <div className="relative aspect-[4/5] max-h-[34rem] w-full overflow-hidden">
             <Image
-              src="/images/biryani-plate.jpg"
+              src="/images/biryani-tray.jpg"
               alt="Plate of biryani with sides — illustrative food photography"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
