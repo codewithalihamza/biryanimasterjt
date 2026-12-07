@@ -9,19 +9,19 @@ export function BrandIntro() {
         <div className="relative">
           <div className="relative aspect-[4/5] max-h-[34rem] w-full overflow-hidden">
             <Image
-              src="/images/biryani-tray.jpg"
-              alt="Plate of biryani with sides — illustrative food photography"
+              src="/images/chicken-pulao.jpg"
+              alt="Double chicken pulao on a plate with garnish"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
-          <div className="absolute -bottom-6 -right-2 hidden w-44 border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg sm:block lg:-right-6">
-            <p className="font-display text-2xl text-[var(--spice-brown)]">
-              Biryani
+          <div className="absolute -bottom-6 -right-2 hidden w-48 border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg sm:block lg:-right-6">
+            <p className="font-display text-xl leading-tight text-[var(--spice-brown)]">
+              Double Chicken Pulao
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
-              Pulao · BBQ · Rolls · Karahi
+              ڈبل چکن پلاؤ · Rs. 470
             </p>
           </div>
         </div>

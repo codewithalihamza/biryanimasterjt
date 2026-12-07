@@ -43,7 +43,7 @@ export function SignatureDishes() {
                   {dish.image ? (
                     <Image
                       src={dish.image}
-                      alt={`${dish.name} — illustrative food photography`}
+                      alt={`${dish.name} — food photography`}
                       fill
                       sizes={
                         featured

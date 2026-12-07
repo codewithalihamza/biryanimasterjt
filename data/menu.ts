@@ -70,10 +70,10 @@ export const menuCategories: {
 ];
 
 export const signatureDishIds = [
+  "double-chicken-pulao",
   "double-chicken-biryani",
   "tikka-biryani",
   "malai-boti-biryani",
-  "double-chicken-pulao",
   "double-beef-pulao",
   "single-plain-biryani",
 ] as const;
