@@ -1,6 +1,6 @@
-import { MapPin, Phone } from "lucide-react";
 import { BrandWordmark } from "@/components/layout/brand-wordmark";
 import { navLinks, restaurant } from "@/data/restaurant";
+import { MapPin, Phone } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -51,17 +51,7 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={restaurant.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-[var(--cream)] hover:underline"
-              >
-                biryanimaster.pk
-              </a>
-              <span className="text-[var(--cream)]/50"> (brand website)</span>
-            </li>
+
           </ul>
         </div>
       </div>

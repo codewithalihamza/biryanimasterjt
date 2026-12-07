@@ -4,7 +4,7 @@ Photographs in this folder are **illustrative or restaurant-supplied food photog
 
 | File | Type | Source | Creator / credit | License |
 |------|------|--------|------------------|---------|
-| `logo.png` | Restaurant brand | https://biryanimaster.pk/wp-content/uploads/2025/12/cropped-logo.png | Biryani Master | Restaurant-owned (official site) |
+| `logo.png` | Restaurant brand | Biryani Master | Restaurant-owned (official site) |
 | `plain-biryani.jpg` | Menu / gallery | `public/images/new/Biryani.jpg` | Restaurant-supplied | Owner-provided |
 | `plain-pulao.jpg` | Menu / gallery | `public/images/new/Pulao-Plate.jpg` | Restaurant-supplied | Owner-provided |
 | `chicken-pulao.jpg` | Menu / gallery | `public/images/new/Pulao.jpg` | Restaurant-supplied | Owner-provided |

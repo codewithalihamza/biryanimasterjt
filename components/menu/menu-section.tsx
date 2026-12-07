@@ -1,11 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
 import { formatPKR } from "@/lib/format";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { MenuItemAddButton } from "./menu-item-add-button";
 
 const lowestPrice = Math.min(...menuItems.map((item) => item.price));
@@ -18,7 +18,7 @@ export function MenuSection() {
           <SectionHeading
             className="max-w-xl"
             eyebrow="Our menu"
-            title="Biryani & pulao — full Johar Town menu."
+            title="Biryani & Pulao — Johar Town Menu."
             description="Tap any dish for details, then add to your order list or request cash on delivery."
           />
           <div className="flex shrink-0 flex-wrap gap-3 border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
@@ -86,7 +86,7 @@ export function MenuSection() {
                   <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[var(--muted)]">
                     {item.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
                     <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[var(--spice-brown)]">
                       View dish
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -32,7 +32,8 @@ export const restaurant = {
   hours: {
     opensAt: "10:00 AM",
     /** Closing time should be confirmed with the Johar Town branch before publishing. */
-    closingNote: "Opens daily at 10:00 AM. Please call for current closing time.",
+    closingNote:
+      "Opens daily at 10:00 AM. Please call for current closing time.",
   },
   maps: {
     search:
@@ -40,9 +41,7 @@ export const restaurant = {
     embed:
       "https://maps.google.com/maps?q=Biryani+Master,+L+Block+Road,+Block+L,+Johar+Town,+Lahore,+Pakistan&z=15&output=embed",
   },
-  website: "https://biryanimaster.pk/",
-  announcement:
-    "Freshly prepared. Full of flavour. Made for your cravings.",
+  announcement: "Freshly prepared. Full of flavour. Made for your cravings.",
   menuNote:
     "All prices below are verified for this Johar Town branch. Each dish is listed as single or double portion.",
 } as const;

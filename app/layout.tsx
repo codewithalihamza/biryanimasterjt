@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { OrderProvider } from "@/components/order/order-provider";
 import { googleListing } from "@/data/google-reviews";
 import { restaurant } from "@/data/restaurant";
+import type { Metadata } from "next";
+import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -26,7 +26,6 @@ const siteDescription =
   "Biryani Master on L Block Road, Johar Town, Lahore. Chicken & beef biryani, pulao, BBQ, paratha rolls, and Pakistani favourites. Call 0300 8923928 to order.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://biryanimaster.pk"),
   title: siteTitle,
   description: siteDescription,
   keywords: [
@@ -87,7 +86,6 @@ function RestaurantJsonLd() {
         opens: "10:00",
       },
     ],
-    image: "https://biryanimaster.pk/wp-content/uploads/2025/12/cropped-logo.png",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: googleListing.rating,

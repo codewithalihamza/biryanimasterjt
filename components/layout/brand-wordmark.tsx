@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -14,40 +15,31 @@ export function BrandWordmark({
 }: BrandWordmarkProps) {
   const isFooter = variant === "footer";
 
-  const content = (
-    <>
-      <span
-        className={cn(
-          "font-display leading-none",
-          isFooter
-            ? "text-2xl text-[var(--cream)] sm:text-[1.75rem]"
-            : "text-xl text-[var(--spice-brown)] sm:text-2xl",
-        )}
-      >
-        Biryani Master
-      </span>
-      <span
-        className={cn(
-          "mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em]",
-          isFooter ? "text-[var(--accent)]" : "text-[var(--muted)]",
-        )}
-      >
-        Johar Town · Lahore
-      </span>
-    </>
+  const logo = (
+    <Image
+      src="/images/logo.png"
+      alt="Biryani Master"
+      width={isFooter ? 140 : 120}
+      height={isFooter ? 56 : 48}
+      className={cn(
+        "w-auto",
+        isFooter ? "mb-4 h-10 brightness-110" : "h-9 sm:h-10",
+      )}
+      priority={!isFooter}
+    />
   );
 
   if (isFooter) {
-    return <div className={cn("mb-4", className)}>{content}</div>;
+    return <div className={className}>{logo}</div>;
   }
 
   return (
     <Link
       href="/#home"
       onClick={onNavigate}
-      className={cn("inline-flex flex-col py-0.5", className)}
+      className={cn("inline-flex shrink-0 items-center py-0.5", className)}
     >
-      {content}
+      {logo}
     </Link>
   );
 }
