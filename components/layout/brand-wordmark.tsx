@@ -19,11 +19,11 @@ export function BrandWordmark({
     <Image
       src="/images/logo.png"
       alt="Biryani Master"
-      width={isFooter ? 140 : 120}
-      height={isFooter ? 56 : 48}
+      width={isFooter ? 140 : 176}
+      height={isFooter ? 56 : 176}
       className={cn(
-        "w-auto",
-        isFooter ? "mb-4 h-16" : "h-[4.5rem] sm:h-24",
+        "w-auto object-contain",
+        isFooter ? "mb-4 h-16" : "h-20 sm:h-24 lg:h-28",
       )}
       priority={!isFooter}
     />
