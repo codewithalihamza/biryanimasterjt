@@ -38,9 +38,16 @@ export function DishDialog({ item, open, onOpenChange }: DishDialogProps) {
           ) : null}
           <div className="p-6">
             <div className="flex items-start justify-between gap-4">
-              <Dialog.Title className="font-display text-2xl text-[var(--spice-brown)]">
-                {item.name}
-              </Dialog.Title>
+              <div>
+                <Dialog.Title className="font-display text-2xl text-[var(--spice-brown)]">
+                  {item.name}
+                </Dialog.Title>
+                {item.nameUrdu ? (
+                  <p className="mt-1 text-sm text-[var(--muted)]" lang="ur" dir="rtl">
+                    {item.nameUrdu}
+                  </p>
+                ) : null}
+              </div>
               <Dialog.Close asChild>
                 <button
                   type="button"

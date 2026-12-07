@@ -41,11 +41,16 @@ export function MenuSection() {
         <SectionHeading
           eyebrow="Our menu"
           title="Explore biryani, BBQ, and desi favourites."
-          description="Filter by category, add items to your order list, then call Biryani Master Johar Town to confirm portions and place your order."
+          description="Filter by category, add items to your order list, then request cash on delivery or call Biryani Master Johar Town to confirm your order."
         />
         <p className="mt-4 max-w-3xl text-sm text-[var(--muted)]">
           {restaurant.menuNote}
         </p>
+        {activeCategory === "biryani-pulao" ? (
+          <p className="mt-3 max-w-3xl border-l-2 border-[var(--accent)] pl-4 text-sm leading-relaxed text-[var(--spice-brown)]">
+            {restaurant.cateringNote}
+          </p>
+        ) : null}
 
         <div className="mt-10 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {menuCategories.map((category) => (
@@ -102,6 +107,15 @@ export function MenuSection() {
                   <h3 className="font-display text-xl text-[var(--spice-brown)]">
                     {item.name}
                   </h3>
+                  {item.nameUrdu ? (
+                    <p
+                      className="mt-0.5 text-sm text-[var(--muted)]"
+                      lang="ur"
+                      dir="rtl"
+                    >
+                      {item.nameUrdu}
+                    </p>
+                  ) : null}
                   <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
                     {item.description}
                   </p>

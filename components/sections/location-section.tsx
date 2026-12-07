@@ -32,12 +32,17 @@ export function LocationSection() {
                   <p className="font-semibold text-[var(--spice-brown)]">
                     Phone
                   </p>
-                  <a
-                    href={restaurant.phone.tel}
-                    className="mt-1 inline-block text-sm text-[var(--muted)] underline-offset-4 hover:text-[var(--spice-brown)] hover:underline"
-                  >
-                    {restaurant.phone.display}
-                  </a>
+                  <div className="mt-1 flex flex-col gap-1 text-sm text-[var(--muted)]">
+                    {restaurant.phones.map((phone) => (
+                      <a
+                        key={phone.tel}
+                        href={phone.tel}
+                        className="underline-offset-4 hover:text-[var(--spice-brown)] hover:underline"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </li>
               <li className="flex gap-3">

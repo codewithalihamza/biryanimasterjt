@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { restaurant } from "@/data/restaurant";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export function FinalCta() {
@@ -21,8 +21,8 @@ export function FinalCta() {
           Your Next Biryani Craving Starts Here.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-[var(--cream)]/75">
-          Browse the menu, build your order list, and call Biryani Master Johar
-          Town — we will confirm portions and your total.
+          Browse the menu, add your dishes, and request cash on delivery — or
+          call Biryani Master Johar Town to confirm your order.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild size="lg">
@@ -34,7 +34,7 @@ export function FinalCta() {
             variant="secondary"
             className="border-[var(--cream)]/25 bg-[var(--cream)]/10 text-[var(--cream)] hover:bg-[var(--cream)]/15"
           >
-            <a href={restaurant.phone.tel}>Call Biryani Master</a>
+            <Link href="/order">Delivery order (COD)</Link>
           </Button>
         </div>
       </div>

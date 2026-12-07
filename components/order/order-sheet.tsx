@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { restaurant } from "@/data/restaurant";
 import { formatPKR } from "@/lib/format";
@@ -131,11 +132,18 @@ export function OrderSheet({ open, onClose }: OrderSheetProps) {
             </span>
           </div>
           <p className="mb-4 text-xs leading-relaxed text-[var(--muted)]">
-            This is a call-to-order summary, not online checkout. Final price
-            depends on portion size and branch confirmation.
+            Delivery requests use cash on delivery only. The restaurant will
+            call to confirm your address and timing before dispatch.
           </p>
           <div className="flex flex-col gap-2">
-            <Button asChild size="lg" className="w-full">
+            {resolvedLines.length > 0 ? (
+              <Button asChild size="lg" className="w-full">
+                <Link href="/order" onClick={onClose}>
+                  Proceed to delivery (COD)
+                </Link>
+              </Button>
+            ) : null}
+            <Button asChild size="lg" variant={resolvedLines.length > 0 ? "secondary" : "primary"} className="w-full">
               <a href={restaurant.phone.tel}>Call to place order</a>
             </Button>
             {orderSummaryText ? (

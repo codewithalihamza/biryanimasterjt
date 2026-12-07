@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
+import { BrandWordmark } from "@/components/layout/brand-wordmark";
 import { navLinks, restaurant } from "@/data/restaurant";
 
 export function SiteFooter() {
@@ -7,13 +7,7 @@ export function SiteFooter() {
     <footer className="border-t border-[var(--border)] bg-[var(--charcoal)] text-[var(--cream)]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
         <div>
-          <Image
-            src="/images/logo.png"
-            alt="Biryani Master"
-            width={140}
-            height={56}
-            className="mb-4 h-10 w-auto brightness-110"
-          />
+          <BrandWordmark variant="footer" />
           <p className="max-w-sm text-sm leading-relaxed text-[var(--cream)]/70">
             Pakistani biryani, pulao, BBQ, rolls, and desi favourites —
             serving Johar Town, Lahore. Call to order for dine-in, takeaway, or
@@ -46,15 +40,17 @@ export function SiteFooter() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
               <span>{restaurant.address.full}</span>
             </li>
-            <li>
-              <a
-                href={restaurant.phone.tel}
-                className="inline-flex items-center gap-2 transition-colors hover:text-[var(--cream)]"
-              >
-                <Phone className="h-4 w-4 text-[var(--accent)]" />
-                {restaurant.phone.display}
-              </a>
-            </li>
+            {restaurant.phones.map((phone) => (
+              <li key={phone.tel}>
+                <a
+                  href={phone.tel}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[var(--cream)]"
+                >
+                  <Phone className="h-4 w-4 text-[var(--accent)]" />
+                  {phone.display}
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={restaurant.website}

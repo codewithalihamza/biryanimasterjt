@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { BrandWordmark } from "@/components/layout/brand-wordmark";
 import { Menu, Phone, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks, restaurant } from "@/data/restaurant";
@@ -41,34 +41,31 @@ export function SiteHeader() {
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link
-            href="#home"
-            className="flex items-center gap-3"
-            onClick={() => setMobileOpen(false)}
-          >
-            <Image
-              src="/images/logo.png"
-              alt="Biryani Master"
-              width={120}
-              height={48}
-              className="h-9 w-auto sm:h-10"
-              priority
-            />
-          </Link>
+          <BrandWordmark onNavigate={() => setMobileOpen(false)} />
 
           <nav
             className="hidden items-center gap-8 lg:flex"
             aria-label="Primary"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-[var(--spice-brown)]/85 transition-colors hover:text-[var(--chili)]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-[var(--spice-brown)]/85 transition-colors hover:text-[var(--chili)]"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-[var(--spice-brown)]/85 transition-colors hover:text-[var(--chili)]"
+                >
+                  {link.label}
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -87,10 +84,10 @@ export function SiteHeader() {
               ) : null}
             </button>
             <Button asChild className="hidden sm:inline-flex">
-              <a href={restaurant.phone.tel}>
+              <Link href="/order">
                 <Phone className="h-4 w-4" aria-hidden />
                 Order Now
-              </a>
+              </Link>
             </Button>
             <button
               type="button"
@@ -137,16 +134,27 @@ export function SiteHeader() {
             </button>
           </div>
           <nav className="flex flex-col gap-4" aria-label="Mobile">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-lg font-medium text-[var(--spice-brown)]"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.href.startsWith("/") ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-lg font-medium text-[var(--spice-brown)]"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-lg font-medium text-[var(--spice-brown)]"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ),
+            )}
           </nav>
           <div className="mt-auto flex flex-col gap-3 pt-8">
             <Button
@@ -161,7 +169,7 @@ export function SiteHeader() {
               Order list ({itemCount})
             </Button>
             <Button asChild>
-              <a href={restaurant.phone.tel}>Call to order</a>
+              <Link href="/order">Delivery (COD)</Link>
             </Button>
           </div>
         </div>

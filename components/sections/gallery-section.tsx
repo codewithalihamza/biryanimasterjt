@@ -21,28 +21,32 @@ export function GallerySection() {
           description="Illustrative Pakistani food photography for appetite and atmosphere. Replace with branch photography when available."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-4 sm:auto-rows-[10rem]">
+        <div className="mt-10 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
           {galleryImages.map((image, index) => (
             <button
               key={image.src}
               type="button"
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "group relative overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
-                image.aspect === "tall" && "sm:row-span-2",
-                image.aspect === "wide" && "sm:col-span-2",
-                index === 0 ? "min-h-[16rem] sm:min-h-[20rem]" : "min-h-[12rem]",
+                "group relative w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
+                index === 0
+                  ? "col-span-2 aspect-[16/10] md:col-span-2 md:row-span-2 md:aspect-auto md:min-h-[min(100%,22rem)] lg:min-h-[24rem]"
+                  : "aspect-square",
               )}
             >
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(max-width: 640px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                sizes={
+                  index === 0
+                    ? "(max-width: 768px) 100vw, 50vw"
+                    : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                }
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-2.5 sm:p-3">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/95 sm:text-xs sm:tracking-[0.18em]">
                   {image.caption}
                 </span>
               </div>

@@ -17,7 +17,7 @@ export function SignatureDishes() {
         <SectionHeading
           eyebrow="Signatures"
           title="Dishes guests come back for."
-          description="Highlighted biryani and pulao favourites from the menu. Portions and prices vary — see the full menu or call the branch to confirm."
+          description="Highlighted biryani and pulao favourites with verified single and double portion prices. See the full menu or order cash on delivery."
         />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
