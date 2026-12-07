@@ -55,6 +55,11 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ["/images/hero-biryani.jpg"],
   },
+  icons: {
+    icon: [{ url: "/images/logo.png", type: "image/png" }],
+    apple: [{ url: "/images/logo.png", type: "image/png" }],
+    shortcut: ["/images/logo.png"],
+  },
 };
 
 function RestaurantJsonLd() {
