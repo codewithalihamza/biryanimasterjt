@@ -28,7 +28,7 @@ export const restaurant = {
     whatsappDigits: "923008923928",
   },
   cateringNote:
-    "All dishes are prepared on order for weddings and other events. شادی بیاہ اور دیگر تقریبات کے لئے تمام کھانے آرڈر پر تیار کئے جاتے ہیں۔",
+    "All dishes are prepared on order for weddings and other events.",
   hours: {
     opensAt: "10:00 AM",
     /** Closing time should be confirmed with the Johar Town branch before publishing. */
